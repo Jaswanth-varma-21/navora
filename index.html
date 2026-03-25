@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Navora | Digital Life Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section id="homePage" class="home-page">
+    <div class="hero-content">
+        <h1>Welcome to Navora, your favorite place to manage life.</h1>
+        <button onclick="enterApp()" class="hero-btn">Get Started</button>
+    </div>
+</section>
+<div id="mainApp" style="display:none;">
+<header class="header">
+    <div class="brand">
+        <img src="dd.png" alt="LifeSync Logo" class="logo">
+        <div class="brand-text">
+            <h1>Navora</h1>
+            <p>Digital Life Management System</p>
+        </div>
+    </div>
+</header>
+<div class="container">
+
+    <nav class="sidebar">
+        <button class="nav-btn active" onclick="showSection('tasks', this)">Tasks</button>
+        <button class="nav-btn" onclick="showSection('expenses', this)">Expenses</button>
+        <button class="nav-btn" onclick="showSection('goals', this)">Goals & Habits</button>
+        <button class="nav-btn" onclick="showSection('study', this)">Study Planner</button>
+        <button class="nav-btn" onclick="showSection('analytics', this)">Analytics</button>
+        <button class="nav-btn" onclick="showSection('notes', this)">Notes</button>
+           </nav>
+
+    <main class="content">
+
+        <section id="tasks" class="section active">
+            <h2>Tasks & Deadlines</h2>
+
+            <div class="form-group">
+                <input type="text" id="taskTitle" placeholder="Task Title" required>
+                <textarea id="taskDescription" placeholder="What needs to be done?"></textarea>
+                <input type="date" id="taskDeadline">
+                <select id="taskPriority">
+                    <option>High Priority</option>
+                    <option>Medium Priority</option>
+                    <option>Low Priority</option>
+                </select>
+                <select id="taskCategory">
+                    <option>Study</option>
+                    <option>Personal</option>
+                    <option>Work</option>
+                </select>
+                <button type="button">Add Task</button>
+            </div>
+
+            <ul id="taskList"></ul>
+
+            <div class="task-details">
+                <h3>Task Details</h3>
+                <p>Select a task to see details.</p>
+            </div>
+        </section>
+<section id="expenses" class="section">
+    <h2>Expense Tracking</h2>
+
+    <div class="balance-summary">
+        <h3>Current Balance</h3>
+        <p>Total Income: <span id="totalIncome">0</span></p>
+        <p>Total Expenses: <span id="totalExpenses">0</span></p>
+        <p>Balance: <span id="currentBalance">0</span></p>
+    </div>
+
+    <div class="form-group">
+        <h3>Add Income</h3>
+        <input type="number" id="incomeAmount" placeholder="Amount" step="0.01">
+        <input type="date" id="incomeDate">
+        <input type="text" id="incomeSource" placeholder="Source (e.g., Salary, Freelance)">
+        <button type="button">Add Income</button>
+    </div>
+
+    <div class="form-group">
+        <h3>Add Expense</h3>
+        <input type="number" id="expenseAmount" placeholder="Amount" step="0.01">
+        <input type="date" id="expenseDate">
+        <select id="expenseCategory">
+            <option>Food</option>
+            <option>Travel</option>
+            <option>Study</option>
+            <option>Shopping</option>
+            <option>Entertainment</option>
+            <option>Bills</option>
+            <option>Other</option>
+        </select>
+        <input type="text" id="expenseDescription" placeholder="Description">
+        <button type="button">Add Expense</button>
+    </div>
+
+    <div class="monthly-summary">
+        <h3>Monthly Summary</h3>
+        
+        <div class="month-selector">
+    <label for="monthYearSelector">Select Month:</label>
+    <input type="month" id="monthYearSelector">
+</div>
+        
+        <div class="summary-stats">
+            <p>Total Income: <span id="monthlyIncome">0</span></p>
+            <p>Total Expenses: <span id="monthlyExpenses">0</span></p>
+            <p>Net: <span id="monthlyNet">0</span></p>
+        </div>
+    </div>
+
+    <div class="recent-transactions">
+        <h3>Recent Transactions</h3>
+        <ul id="transactionList">
+        </ul>
+    </div>
+
+    <div class="budget-warning">
+        <h3>Budget Alerts</h3>
+        <p>No alerts</p>
+    </div>
+
+    <div class="export-section">
+        <button type="button">Export Report</button>
+        <button type="button">View Monthly Comparison</button>
+    </div>
+</section>
+     <section id="goals" class="section">
+    <h2>Goals & Habits</h2>
+
+    <div class="goals-section">
+        <h3>Long-term Goals</h3>
+        
+        <div class="form-group">
+            <h4>Add New Goal</h4>
+            <input type="text" id="goalTitle" placeholder="Goal Title (e.g., Learn Spanish, Save $5000)">
+            <textarea id="goalDescription" placeholder="Description"></textarea>
+            <input type="date" id="goalTargetDate">
+            <button type="button">Add Goal</button>
+        </div>
+
+        <div class="goals-list">
+            <h4>Your Goals</h4>
+            <ul id="goalsList">
+            </ul>
+        </div>
+    </div>
+
+    <div class="habits-section">
+        <h3>Daily Habits</h3>
+        
+        <div class="form-group">
+            <h4>Add New Habit</h4>
+            <input type="text" id="habitName" placeholder="Habit (e.g., Exercise, Read, Meditate)">
+            <select id="habitFrequency">
+                <option>Daily</option>
+                <option>Weekdays</option>
+                <option>Weekends</option>
+            </select>
+            <button type="button">Add Habit</button>
+        </div>
+
+        <div class="habits-list">
+            <h4>Today's Habits</h4>
+            <ul id="habitsList">
+            </ul>
+        </div>
+
+        <div class="habit-stats">
+            <h4>Habit Statistics</h4>
+            <p>Current Streak: <span id="currentStreak">0</span> days</p>
+            <p>Weekly Consistency: <span id="weeklyConsistency">0</span>%</p>
+            <p>Habit Success Rate: <span id="habitSuccessRate">0</span>%</p>
+        </div>
+    </div>
+
+    <div class="goal-reminders">
+        <h3>Goal Deadline Reminders</h3>
+        <ul id="remindersList">
+        </ul>
+    </div>
+</section>
+
+      <section id="study" class="section">
+    <h2>Study Planner</h2>
+
+    <div class="subjects-section">
+        <h3>Subjects</h3>
+        
+        <div class="form-group">
+            <h4>Add Subject</h4>
+            <input type="text" id="subjectName" placeholder="Subject Name (e.g., Mathematics, Physics)">
+            <input type="text" id="subjectTeacher" placeholder="Teacher (optional)">
+            <input type="color" id="subjectColor" value="#3498db">
+            <button type="button">Add Subject</button>
+        </div>
+
+        <ul id="subjectsList">
+        </ul>
+    </div>
+
+    <div class="schedule-section">
+        <h3>Study Schedule</h3>
+        
+        <div class="form-group">
+            <h4>Add Study Session</h4>
+            <select id="sessionSubject">
+                <option>Mathematics</option>
+                <option>Physics</option>
+                <option>Chemistry</option>
+                <option>Biology</option>
+                <option>English Literature</option>
+                <option>History</option>
+                <option>Geography</option>
+                <option>Computer Science</option>
+                <option>Economics</option>
+                <option>Accounting</option>
+                <option>Business Studies</option>
+                <option>Psychology</option>
+                <option>Sociology</option>
+                <option>Political Science</option>
+                <option>Art</option>
+                <option>Music</option>
+                <option>Physical Education</option>
+                <option>Foreign Language (French)</option>
+                <option>Foreign Language (Spanish)</option>
+                <option>Foreign Language (German)</option>
+                <option>Philosophy</option>
+                <option>Statistics</option>
+                <option>Calculus</option>
+                <option>Algebra</option>
+                <option>Geometry</option>
+                <option>Trigonometry</option>
+                <option>Organic Chemistry</option>
+                <option>Inorganic Chemistry</option>
+                <option>Physical Chemistry</option>
+                <option>Quantum Mechanics</option>
+                <option>Thermodynamics</option>
+                <option>Electronics</option>
+                <option>Programming (Python)</option>
+                <option>Programming (Java)</option>
+                <option>Programming (C++)</option>
+                <option>Web Development</option>
+                <option>Database Management</option>
+                <option>Network Security</option>
+                <option>Artificial Intelligence</option>
+                <option>Machine Learning</option>
+                <option>Data Science</option>
+            </select>
+            <input type="date" id="sessionDate">
+            <input type="time" id="sessionStartTime">
+            <input type="time" id="sessionEndTime">
+            <input type="text" id="sessionTopic" placeholder="Topic to study">
+            <button type="button">Add to Schedule</button>
+        </div>
+
+        <div class="upcoming-sessions">
+            <h4>Upcoming Study Sessions</h4>
+            <ul id="sessionsList">
+            </ul>
+        </div>
+    </div>
+
+    <div class="tracking-section">
+        <h3>Study Hours Tracking</h3>
+        
+        <div class="daily-hours">
+            <p>Today: <span id="todayHours">0</span> hours</p>
+            <p>This Week: <span id="weekHours">0</span> hours</p>
+            <p>This Month: <span id="monthHours">0</span> hours</p>
+        </div>
+
+        <div class="study-chart">
+            <h4>Study Time Chart</h4>
+            <div id="studyChart">
+                <p>Chart will display here</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="exams-section">
+        <h3>Exams</h3>
+        
+        <div class="form-group">
+            <h4>Add Exam</h4>
+            <select id="examSubject">
+                <option>Mathematics</option>
+                <option>Physics</option>
+                <option>Chemistry</option>
+                <option>Biology</option>
+                <option>English Literature</option>
+                <option>History</option>
+                <option>Geography</option>
+                <option>Computer Science</option>
+                <option>Economics</option>
+                <option>Accounting</option>
+                <option>Business Studies</option>
+                <option>Psychology</option>
+                <option>Sociology</option>
+                <option>Political Science</option>
+                <option>Art</option>
+                <option>Music</option>
+                <option>Physical Education</option>
+                <option>Foreign Language (French)</option>
+                <option>Foreign Language (Spanish)</option>
+                <option>Foreign Language (German)</option>
+                <option>Philosophy</option>
+                <option>Statistics</option>
+                <option>Calculus</option>
+                <option>Algebra</option>
+                <option>Geometry</option>
+                <option>Trigonometry</option>
+                <option>Organic Chemistry</option>
+                <option>Inorganic Chemistry</option>
+                <option>Physical Chemistry</option>
+                <option>Quantum Mechanics</option>
+                <option>Thermodynamics</option>
+                <option>Electronics</option>
+                <option>Programming (Python)</option>
+                <option>Programming (Java)</option>
+                <option>Programming (C++)</option>
+                <option>Web Development</option>
+                <option>Database Management</option>
+                <option>Network Security</option>
+                <option>Artificial Intelligence</option>
+                <option>Machine Learning</option>
+                <option>Data Science</option>
+            </select>
+            <input type="text" id="examTitle" placeholder="Exam Title (e.g., Midterm, Final)">
+            <input type="date" id="examDate">
+            <input type="number" id="examWeight" placeholder="Weight (%)" min="0" max="100">
+            <button type="button">Add Exam</button>
+        </div>
+
+        <div class="exam-countdowns">
+            <h4>Countdown to Exams</h4>
+            <ul id="examsList">
+            </ul>
+        </div>
+    </div>
+
+    <div class="topics-section">
+        <h3>Completed Topics</h3>
+        
+        <div class="form-group">
+            <h4>Mark Topic as Completed</h4>
+            <select id="completedSubject">
+                <option>Mathematics</option>
+                <option>Physics</option>
+                <option>Chemistry</option>
+                <option>Biology</option>
+                <option>English Literature</option>
+                <option>History</option>
+                <option>Geography</option>
+                <option>Computer Science</option>
+                <option>Economics</option>
+                <option>Accounting</option>
+                <option>Business Studies</option>
+                <option>Psychology</option>
+                <option>Sociology</option>
+                <option>Political Science</option>
+                <option>Art</option>
+                <option>Music</option>
+                <option>Physical Education</option>
+                <option>Foreign Language (French)</option>
+                <option>Foreign Language (Spanish)</option>
+                <option>Foreign Language (German)</option>
+                <option>Philosophy</option>
+                <option>Statistics</option>
+                <option>Calculus</option>
+                <option>Algebra</option>
+                <option>Geometry</option>
+                <option>Trigonometry</option>
+                <option>Organic Chemistry</option>
+                <option>Inorganic Chemistry</option>
+                <option>Physical Chemistry</option>
+                <option>Quantum Mechanics</option>
+                <option>Thermodynamics</option>
+                <option>Electronics</option>
+                <option>Programming (Python)</option>
+                <option>Programming (Java)</option>
+                <option>Programming (C++)</option>
+                <option>Web Development</option>
+                <option>Database Management</option>
+                <option>Network Security</option>
+                <option>Artificial Intelligence</option>
+                <option>Machine Learning</option>
+                <option>Data Science</option>
+            </select>
+            <input type="text" id="completedTopic" placeholder="Topic name">
+            <button type="button">Mark Completed</button>
+        </div>
+
+        <ul id="completedTopicsList">
+        </ul>
+    </div>
+
+    <div class="performance-section">
+        <h3>Performance Summary</h3>
+        
+        <div class="productivity-score">
+            <p>Productivity Score: <span id="productivityScore">0</span>/100</p>
+            <div class="progress-bar">
+                <div id="productivityProgress" style="width: 0%">0%</div>
+            </div>
+        </div>
+
+        <div class="weekly-performance">
+            <h4>Weekly Performance Summary</h4>
+            <p>Most Productive Day: <span id="bestDay">-</span></p>
+            <p>Average Daily Study: <span id="avgDaily">0</span> hours</p>
+            <p>Total Topics Covered: <span id="totalTopics">0</span></p>
+            <p>Upcoming Exams: <span id="upcomingExamsCount">0</span></p>
+        </div>
+    </div>
+</section>
+
+        <section id="analytics" class="section">
+           <h2>Analytics & Reports</h2>
+
+    <div class="summary-cards">
+        <div class="summary-card">
+            <h3>Task Completion Rate</h3>
+            <p class="big-number" id="taskCompletionRate">0%</p>
+            <p>Completed: <span id="completedTasks">0</span>/<span id="totalTasks">0</span></p>
+        </div>
+
+        <div class="summary-card">
+            <h3>Habit Consistency Score</h3>
+            <p class="big-number" id="habitConsistency">0%</p>
+            <p>Current Streak: <span id="habitStreak">0</span> days</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>Monthly Spending</h3>
+            <p class="big-number" id="monthlySpending">$0</p>
+            <p>Budget Remaining: <span id="budgetRemaining">$0</span></p>
+        </div>
+
+        <div class="summary-card">
+            <h3>Productivity Percentage</h3>
+            <p class="big-number" id="productivityPercentage">0%</p>
+            <p>vs Last Week: <span id="vsLastWeek">0%</span></p>
+        </div>
+    </div>
+
+    <div class="weekly-comparison">
+        <h3>Weekly Comparison</h3>
+        
+        <div class="comparison-grid">
+            <div class="comparison-item">
+                <h4>This Week</h4>
+                <p>Tasks Done: <span id="thisWeekTasks">0</span></p>
+                <p>Habits Completed: <span id="thisWeekHabits">0</span></p>
+                <p>Study Hours: <span id="thisWeekStudy">0</span></p>
+                <p>Spending: <span id="thisWeekSpending">$0</span></p>
+            </div>
+
+            <div class="comparison-item">
+                <h4>Last Week</h4>
+                <p>Tasks Done: <span id="lastWeekTasks">0</span></p>
+                <p>Habits Completed: <span id="lastWeekHabits">0</span></p>
+                <p>Study Hours: <span id="lastWeekStudy">0</span></p>
+                <p>Spending: <span id="lastWeekSpending">$0</span></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="trend-graphs">
+        <h3>Trend Graphs</h3>
+        
+        <div class="graph-container">
+            <h4>Productivity Trend</h4>
+            <div id="productivityGraph">
+                <p>Graph will display here</p>
+            </div>
+        </div>
+
+        <div class="graph-container">
+            <h4>Task Completion Trend</h4>
+            <div id="taskGraph">
+                <p>Graph will display here</p>
+            </div>
+        </div>
+
+        <div class="graph-container">
+            <h4>Spending Trend</h4>
+            <div id="spendingGraph">
+                <p>Graph will display here</p>
+            </div>
+        </div>
+
+        <div class="graph-container">
+            <h4>Habit Consistency Trend</h4>
+            <div id="habitGraph">
+                <p>Graph will display here</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="performance-insights">
+  <div class="performance-insights">
+    <h3>Performance Insights</h3>
+    
+    <div class="insights-list" id="insightsList">
+       
+    </div>
+</div>
+
+    <div class="auto-summary">
+        <h3>Auto-generated Summary</h3>
+        <div class="summary-text" id="autoSummary">
+            <p>Welcome to your analytics dashboard. Start adding tasks, habits, expenses, and study sessions to see your personalized insights here.</p>
+        </div>
+    </div>
+
+    <div class="report-actions">
+        <h3>Generate Reports</h3>
+        <button type="button">Generate Weekly Report</button>
+        <button type="button">Generate Monthly Report</button>
+        <button type="button">Generate Yearly Report</button>
+        <button type="button">Export All Data (CSV)</button>
+    </div>
+</section>
+
+        <section id="notes" class="section">
+           <h2>Notes & Reminders</h2>
+
+    <div class="notes-section">
+        <h3>Quick Notes</h3>
+        
+        <div class="form-group">
+            <input type="text" id="noteTitle" placeholder="Note Title">
+            <textarea id="noteContent" placeholder="Write your note here..." rows="4"></textarea>
+            
+            <div class="note-options">
+                <div class="color-picker">
+                    <label>Color:</label>
+                    <input type="color" id="noteColor" value="#ffffff">
+                </div>
+                
+                <div class="pin-option">
+                    <label>
+                        <input type="checkbox" id="pinNote"> Pin this note
+                    </label>
+                </div>
+                
+                <div class="reminder-option">
+                    <label>
+                        <input type="checkbox" id="setReminder"> Set reminder
+                    </label>
+                    <input type="datetime-local" id="reminderTime">
+                </div>
+            </div>
+            
+            <button type="button">Add Note</button>
+        </div>
+
+        <div class="notes-search">
+            <input type="text" id="searchNotes" placeholder="Search notes...">
+        </div>
+
+        <div class="notes-container">
+            <h4>Pinned Notes</h4>
+            <div id="pinnedNotes" class="notes-grid">
+            </div>
+
+            <h4>All Notes</h4>
+            <div id="allNotes" class="notes-grid">
+            </div>
+        </div>
+    </div>
+
+    <div class="reminders-section">
+        <h3>Upcoming Reminders</h3>
+        <div id="remindersList">
+        </div>
+    </div>
+</section>
+
+    </main>
+
+</div>
+<script src="script.js"></script>
+
+
+</body>
+</html>
